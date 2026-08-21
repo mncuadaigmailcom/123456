@@ -1511,8 +1511,8 @@
                     <option value="top">⬆️ Trên cùng</option>
                     <option value="bottom">⬇️ Dưới cùng</option>
                     <option value="popup">📺 Giữa màn hình</option>
-                    <option value="video-skippable">🎥 Video bỏ qua (5s)</option>
-                    <option value="video-non-skippable">🔒 Video bắt buộc (15s)</option>
+                    <option value="video-skippable">🔒 Video 5s - BẮT BUỘC xem hết mới vào web</option>
+                    <option value="video-non-skippable">🎬 Video 60s - Bỏ qua được sau 15s</option>
                 </select>
             </div>
             <div class="setting-item" id="ads-size-container">
@@ -5773,12 +5773,61 @@ self.addEventListener('fetch', e => { e.respondWith(caches.match(e.request).then
             const py = getCode(target, 'py') || '';
             const cpp = getCode(target, 'cpp') || '';
 
-            let adsStyle = ` .fake-ad { background:#fff3cd; color:#856404; border:1px solid #ffeeba; padding:12px; margin:10px auto; border-radius:6px; text-align:center; font-family:sans-serif; position:relative; z-index:99999; display:flex; flex-direction:column; justify-content:center; align-items:center; } .fake-ad-tag { position:absolute; top:2px; left:5px; font-size:9px; background:#ccc; color:#fff; padding:1px 3px; border-radius:2px; } .fake-ad-title { font-size:13px; display:block; margin-bottom:4px; font-weight:bold; } .fake-ad-close { position:absolute; top:4px; right:6px; background:none; border:none; font-weight:bold; cursor:pointer; } .video-ad-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.96); color:white; z-index:99999999; display:flex; flex-direction:column; justify-content:center; align-items:center; font-family:sans-serif; padding:20px; text-align:center; } .video-box { width:100%; max-width:320px; height:180px; background:#000; display:flex; justify-content:center; align-items:center; border:2px solid #00b0ff; margin-bottom:15px; border-radius:6px; color:#00b0ff; font-weight:bold; } .video-timer-text { font-size:14px; margin-bottom:15px; } .video-btn { padding:10px 20px; background:#00e676; border:none; color:#052e16; font-weight:bold; border-radius:4px; cursor:pointer; } .video-btn:disabled { background:#3a3a40!important; color:#8e8e93!important; cursor:not-allowed!important; opacity:0.6; } `;
+            let adsStyle = ` .fake-ad { background:#fff3cd; color:#856404; border:1px solid #ffeeba; padding:12px; margin:10px auto; border-radius:6px; text-align:center; font-family:sans-serif; position:relative; z-index:99999; display:flex; flex-direction:column; justify-content:center; align-items:center; } .fake-ad-tag { position:absolute; top:2px; left:5px; font-size:9px; background:#ccc; color:#fff; padding:1px 3px; border-radius:2px; } .fake-ad-title { font-size:13px; display:block; margin-bottom:4px; font-weight:bold; } .fake-ad-close { position:absolute; top:4px; right:6px; background:none; border:none; font-weight:bold; cursor:pointer; } .video-ad-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.96); color:white; z-index:99999999; display:flex; flex-direction:column; justify-content:center; align-items:center; font-family:sans-serif; padding:20px; text-align:center; } .video-box { width:100%; max-width:320px; height:180px; background:#000; display:flex; flex-direction:column; gap:12px; justify-content:center; align-items:center; border:2px solid #00b0ff; margin-bottom:15px; border-radius:6px; color:#00b0ff; font-weight:bold; } .video-progress { width:82%; height:7px; background:#1b1b20; border-radius:4px; overflow:hidden; border:1px solid #2a2a32; } .video-progress-bar { width:0%; height:100%; background:linear-gradient(90deg,#00b0ff,#00e676); transition:width 1s linear; } .video-ad-badge { font-size:11px; color:#8e8e93; letter-spacing:0.5px; } .video-timer-text { font-size:14px; margin-bottom:15px; } .video-btn { padding:10px 20px; background:#00e676; border:none; color:#052e16; font-weight:bold; border-radius:4px; cursor:pointer; } .video-btn:disabled { background:#3a3a40!important; color:#8e8e93!important; cursor:not-allowed!important; opacity:0.6; } `;
             if (adsSize === 'leaderboard') adsStyle += ` .fake-ad { width: 728px; height: 90px; max-width: 95%; } `; else if (adsSize === 'square') adsStyle += ` .fake-ad { width: 336px; height: 280px; max-width: 95%; } `; else if (adsSize === 'skyscraper') adsStyle += ` .fake-ad { width: 160px; height: 600px; float: left; margin: 10px; max-height: 95%; } `; else adsStyle += ` .fake-ad { width: calc(100% - 20px); } `;
             if (adsLocation === 'popup') { adsStyle += ` .fake-ad { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; border: 2px solid #00b0ff; color: #333; box-shadow: 0 10px 30px rgba(0,0,0,0.3); } `; }
             let adsHTML = ''; let adsJS = '';
             if (['top', 'bottom', 'popup'].includes(adsLocation)) { adsHTML = `<div class="fake-ad"><span class="fake-ad-tag">Ads</span><span class="fake-ad-title">🔥 HỌC CODE PRO 2026</span><button class="fake-ad-close" onclick="this.parentElement.remove()">✕</button></div>`; }
-            if (adsLocation === 'video-skippable' || adsLocation === 'video-non-skippable') { const time = (adsLocation === 'video-skippable') ? 5 : 15; adsHTML = `<div id="video-ad" class="video-ad-overlay"><div class="video-box"><span>📺 Video Quảng Cáo Giả Lập</span></div><div id="video-timer" class="video-timer-text">Đang tải...</div><button id="video-close-btn" class="video-btn" disabled onclick="window.parent.postMessage({type:'close-video-ad'},'*'); document.getElementById('video-ad').remove()">Vui lòng xem...</button></div>`; adsJS = `(function() { let count = ${time}; const timer = document.getElementById('video-timer'); const btn = document.getElementById('video-close-btn'); timer.textContent = "Quảng cáo kết thúc sau " + count + " giây..."; const interval = setInterval(() => { count--; if(count > 0) { timer.textContent = "Quảng cáo kết thúc sau " + count + " giây..."; } else { clearInterval(interval); timer.textContent = "Bạn đã xem xong!"; btn.disabled = false; btn.textContent = "⏩ BỎ QUA QUẢNG CÁO"; } }, 1000); })();`; }
+            if (adsLocation === 'video-skippable' || adsLocation === 'video-non-skippable') {
+                // 🔒 video-skippable  : 5 giây, KHÔNG được bỏ qua, phải xem hết mới vào web
+                // 🎬 video-non-skippable: 60 giây, xem đủ 15 giây là được bỏ qua
+                const totalTime = (adsLocation === 'video-skippable') ? 5 : 60;
+                const skipAfter = (adsLocation === 'video-skippable') ? 5 : 15;
+                const adTitle = (adsLocation === 'video-skippable')
+                    ? `📺 Quảng Cáo Bắt Buộc ${totalTime}s`
+                    : `📺 Video Quảng Cáo ${totalTime}s`;
+                const adBadge = (adsLocation === 'video-skippable')
+                    ? 'KHÔNG THỂ BỎ QUA'
+                    : `CÓ THỂ BỎ QUA SAU ${skipAfter}s`;
+
+                adsHTML = `<div id="video-ad" class="video-ad-overlay"><div class="video-box"><span>${adTitle}</span><div class="video-progress"><div id="video-progress-bar" class="video-progress-bar"></div></div><span class="video-ad-badge">${adBadge}</span></div><div id="video-timer" class="video-timer-text">Đang tải quảng cáo...</div><button id="video-close-btn" class="video-btn" disabled onclick="if(!this.disabled){window.parent.postMessage({type:'close-video-ad'},'*'); var b=document.getElementById('video-ad'); if(b) b.remove();}">🔒 Vui lòng xem quảng cáo...</button></div>`;
+
+                adsJS = `(function() {
+    var total = ${totalTime}, skipAfter = ${skipAfter}, elapsed = 0;
+    var timer = document.getElementById('video-timer');
+    var btn = document.getElementById('video-close-btn');
+    var bar = document.getElementById('video-progress-bar');
+    if (!timer || !btn) return;
+
+    function render() {
+        var remain = Math.max(0, total - elapsed);
+        if (bar) bar.style.width = Math.min(100, (elapsed / total) * 100).toFixed(2) + '%';
+
+        if (remain <= 0) {
+            timer.textContent = '✅ Bạn đã xem xong quảng cáo!';
+            btn.disabled = false;
+            btn.textContent = '▶ VÀO TRANG WEB';
+        } else if (elapsed >= skipAfter) {
+            timer.textContent = 'Quảng cáo còn ' + remain + ' giây — bạn được bỏ qua ngay!';
+            btn.disabled = false;
+            btn.textContent = '⏩ BỎ QUA QUẢNG CÁO';
+        } else {
+            timer.textContent = 'Quảng cáo kết thúc sau ' + remain + ' giây...';
+            btn.disabled = true;
+            btn.textContent = (skipAfter >= total)
+                ? '🔒 Phải xem hết ' + remain + 's mới vào được web'
+                : '🔒 Bỏ qua được sau ' + (skipAfter - elapsed) + ' giây';
+        }
+    }
+
+    render();
+    var interval = setInterval(function() {
+        elapsed++;
+        render();
+        if (elapsed >= total) clearInterval(interval);
+    }, 1000);
+})();`;
+            }
             const consoleInterceptorScript = `<script>(function() { const origLog = console.log; const origErr = console.error; const origWarn = console.warn; console.log = function(...args) { window.parent.postMessage({ type: 'log', data: args.join(' ') }, '*'); origLog.apply(console, args); }; console.error = function(...args) { window.parent.postMessage({ type: 'error', data: args.join(' ') }, '*'); origErr.apply(console, args); }; console.warn = function(...args) { window.parent.postMessage({ type: 'warn', data: args.join(' ') }, '*'); origWarn.apply(console, args); }; window.onerror = function(m, s, l) { window.parent.postMessage({ type: 'error', data: m + " (Dòng " + l + ")" }, '*'); }; })();<\/script>`;
 
             const pythonRunnerScript = py.trim() ? `<script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"><\/script>
