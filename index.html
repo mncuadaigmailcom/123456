@@ -843,6 +843,8 @@
         <button id="btn-toggle-autorun" class="btn-toggle-ui" style="background:#059669; font-weight:bold;" onclick="toggleAutoRun()" title="Khi bật: code sẽ tự động chạy hiển thị ngay khi bạn vừa gõ xong">⚡ Tự Chạy: BẬT</button>
 
         <button class="btn-reset" onclick="resetWorkspace()">🔄 Reset</button>
+        <button id="btn-save-slots" class="btn-save" style="background: linear-gradient(135deg, #ea580c, #f59e0b) !important; color: white !important; font-weight: bold; border: none !important; box-shadow: 0 0 10px rgba(245,158,11,0.4);" onclick="toggleSaveSlotsModal(true)" title="Lưu và quản lý tối đa 5 bản lưu độc lập">💾 BẢN LƯU (<span id="save-slot-count-badge">0/5</span>)</button>
+        <button id="btn-save-slots" class="btn-save" style="background: linear-gradient(135deg, #ea580c, #f59e0b) !important; color: white !important; font-weight: bold; border: none !important; box-shadow: 0 0 10px rgba(245,158,11,0.4);" onclick="toggleSaveSlotsModal(true)" title="Lưu và quản lý tối đa 5 bản lưu độc lập">💾 BẢN LƯU (<span id="save-slot-count-badge">0/5</span>)</button>
 
         <div class="dropdown-wrap">
             <button class="btn-save" onclick="toggleDownloadMenu(event)">💾 Tải Xuống <span class="dropdown-caret">▼</span></button>
@@ -1085,6 +1087,34 @@
             </div>
 
             <div id="web-url-logs" class="bot-status-box" style="height: 80px; color:#4ade80; margin-top:10px;">🌐 Sẵn sàng lấy mã nguồn từ link web...</div>
+        </div>
+    </div>
+
+        <!-- ==================== MODAL: QUẢN LÝ BẢN LƯU (TỐI ĐA 5 BẢN) ==================== -->
+    <div id="save-slots-modal" class="modal-overlay" onclick="toggleSaveSlotsModal(false)">
+        <div class="modal-content" style="width: 580px; max-width: 95%; max-height: 90vh; overflow-y: auto; border: 1px solid #f59e0b; box-shadow: 0 0 25px rgba(245,158,11,0.3);" onclick="event.stopPropagation()">
+            <div class="modal-header" style="border-bottom: 1px solid #334155; padding-bottom: 10px;">
+                <h3 style="color:#f59e0b; display:flex; align-items:center; gap:8px;">💾 Quản Lý Bản Lưu Code (<span id="modal-slot-count">0/5</span>)</h3>
+                <button class="modal-close" onclick="toggleSaveSlotsModal(false)">✖</button>
+            </div>
+
+            <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px; margin-bottom:14px;">
+                <div style="font-size:0.8rem; font-weight:bold; color:#f8fafc; margin-bottom:6px;">➕ Tạo Bản Lưu Mới:</div>
+                <div style="display:flex; gap:6px; margin-bottom:6px;">
+                    <input type="text" id="save-slot-name-input" placeholder="Đặt tên bản lưu (ví dụ: Bản hoàn thiện v1, Menu mới...)" style="background:#0f172a; color:#fff; border:1px solid #475569; border-radius:4px; padding:8px 12px; font-size:0.8rem; flex:1;" onkeypress="if(event.key==='Enter') saveCurrentCodeToSlot()" />
+                    <button type="button" class="btn-run" style="background:#f59e0b !important; color:#0f172a !important; font-weight:bold; padding:8px 14px; font-size:0.8rem;" onclick="saveCurrentCodeToSlot()">💾 Lưu Ngay</button>
+                </div>
+                <div style="font-size:0.7rem; color:#94a3b8;">Hệ thống hỗ trợ lưu tối đa <b>5 bản</b> độc lập (gồm cả 5 tab HTML, CSS, JS, Python, C++). Bạn có thể khôi phục, ghi đè hoặc xóa bất kỳ lúc nào.</div>
+            </div>
+
+            <div id="save-slots-list" style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;">
+                <!-- Render danh sách 5 bản lưu -->
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #334155; padding-top:10px; font-size:0.72rem; color:#94a3b8;">
+                <span>Lưu trữ cục bộ an toàn trong trình duyệt (LocalStorage).</span>
+                <button type="button" style="background:transparent; color:#ef5350; border:none; font-size:0.72rem; cursor:pointer;" onclick="clearAllSaveSlots()">🗑️ Xóa Tất Cả Bản Lưu</button>
+            </div>
         </div>
     </div>
 
@@ -3347,6 +3377,200 @@ Yêu cầu bắt buộc:
                     showAutoPasteToast('⚡ Tự Động Chạy: ĐÃ TẮT (Chỉ chạy khi bấm Chạy ▶)');
                 }
             }
+        }
+
+
+                /* ==================== TÍNH NĂNG QUẢN LÝ BẢN LƯU (TỐI ĐA 5 BẢN & XÓA) ==================== */
+        const MAX_SAVE_SLOTS = 5;
+
+        function loadSaveSlotsFromStorage() {
+            try {
+                const raw = localStorage.getItem('codespace_save_slots');
+                if (raw) {
+                    const list = JSON.parse(raw);
+                    if (Array.isArray(list)) return list;
+                }
+            } catch(e){}
+            return [];
+        }
+
+        function saveSaveSlotsToStorage(slots) {
+            safeSetLocalStorage('codespace_save_slots', JSON.stringify(slots));
+            updateSaveSlotCountUI();
+        }
+
+        function updateSaveSlotCountUI() {
+            const slots = loadSaveSlotsFromStorage();
+            const count = slots.length;
+            const badge = document.getElementById('save-slot-count-badge');
+            const modalCount = document.getElementById('modal-slot-count');
+            if (badge) badge.textContent = `${count}/${MAX_SAVE_SLOTS}`;
+            if (modalCount) modalCount.textContent = `${count}/${MAX_SAVE_SLOTS}`;
+        }
+
+        function toggleSaveSlotsModal(show) {
+            const modal = document.getElementById('save-slots-modal');
+            if (!modal) return;
+            if (show) {
+                renderSaveSlotsList();
+                modal.classList.add('active');
+                const input = document.getElementById('save-slot-name-input');
+                if (input) setTimeout(() => input.focus(), 150);
+            } else {
+                modal.classList.remove('active');
+            }
+        }
+
+        function renderSaveSlotsList() {
+            const listEl = document.getElementById('save-slots-list');
+            if (!listEl) return;
+            const slots = loadSaveSlotsFromStorage();
+            updateSaveSlotCountUI();
+
+            if (slots.length === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:25px; border:1px dashed #475569; border-radius:8px; color:#94a3b8; font-size:0.8rem;">
+                    📂 Chưa có bản lưu nào.<br>Hãy nhập tên và bấm <b>"Lưu Ngay"</b> ở trên để lưu lại trạng thái code hiện tại (tối đa 5 bản)!
+                </div>`;
+                return;
+            }
+
+            listEl.innerHTML = slots.map((slot, index) => {
+                const safeName = escapeHtml(slot.name);
+                const safeDate = escapeHtml(slot.date);
+                const safePage = (slot.page || 'p1').toUpperCase();
+                const htmlSnippet = escapeHtml((slot.data && slot.data.html ? slot.data.html.slice(0, 70) : '').replace(/\n/g, ' '));
+                
+                return `<div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                        <div>
+                            <div style="font-size:0.88rem; font-weight:bold; color:#f59e0b; display:flex; align-items:center; gap:6px;">
+                                <span>#${index + 1}</span>
+                                <span>${safeName}</span>
+                                <span style="font-size:0.65rem; background:#334155; color:#38bdf8; padding:1px 5px; border-radius:3px;">${safePage}</span>
+                            </div>
+                            <div style="font-size:0.7rem; color:#94a3b8; margin-top:2px;">🕒 ${safeDate}</div>
+                        </div>
+                        <div style="display:flex; gap:5px; flex-shrink:0;">
+                            <button type="button" style="background:#0284c7; color:white; border:none; padding:5px 10px; font-size:0.72rem; font-weight:bold; border-radius:4px; cursor:pointer;" onclick="restoreSaveSlot('${slot.id}')" title="Nạp lại toàn bộ code của bản lưu này">🔄 Khôi Phục</button>
+                            <button type="button" style="background:#d97706; color:white; border:none; padding:5px 8px; font-size:0.72rem; font-weight:bold; border-radius:4px; cursor:pointer;" onclick="overwriteSaveSlot('${slot.id}')" title="Ghi đè code hiện tại vào bản lưu này">💾 Ghi Đè</button>
+                            <button type="button" style="background:#ef4444; color:white; border:none; padding:5px 8px; font-size:0.72rem; font-weight:bold; border-radius:4px; cursor:pointer;" onclick="deleteSaveSlot('${slot.id}')" title="Xóa bản lưu này">🗑️ Xóa</button>
+                        </div>
+                    </div>
+                    <div style="font-size:0.7rem; color:#64748b; font-family:monospace; background:#0f172a; padding:5px 8px; border-radius:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        HTML: ${htmlSnippet || '(trống)'}...
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function saveCurrentCodeToSlot() {
+            const slots = loadSaveSlotsFromStorage();
+            if (slots.length >= MAX_SAVE_SLOTS) {
+                alert(`⚠️ Bạn đã lưu đủ tối đa ${MAX_SAVE_SLOTS} bản!\nVui lòng xóa bớt hoặc bấm 'Ghi Đè' lên một bản lưu cũ.`);
+                return;
+            }
+
+            const input = document.getElementById('save-slot-name-input');
+            const customName = input ? input.value.trim() : '';
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('vi-VN') + ' ' + now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            const slotName = customName || `Bản lưu #${slots.length + 1} (${dateStr})`;
+
+            const page = activeEditPage;
+            const slotData = {
+                id: 'slot_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                name: slotName,
+                date: dateStr,
+                page: page,
+                data: {
+                    html: getCode(page, 'html'),
+                    css: getCode(page, 'css'),
+                    js: getCode(page, 'js'),
+                    py: getCode(page, 'py'),
+                    cpp: getCode(page, 'cpp')
+                }
+            };
+
+            slots.push(slotData);
+            saveSaveSlotsToStorage(slots);
+            if (input) input.value = '';
+            renderSaveSlotsList();
+            showAutoPasteToast(`💾 Đã lưu "${slotName}" thành công! (${slots.length}/${MAX_SAVE_SLOTS})`);
+        }
+
+        function restoreSaveSlot(slotId) {
+            const slots = loadSaveSlotsFromStorage();
+            const found = slots.find(s => s.id === slotId);
+            if (!found) return;
+
+            if (!confirm(`Khôi phục lại "${found.name}"?\n(Code hiện tại trong editor sẽ được thay thế bằng bản lưu này)`)) return;
+
+            const page = found.page || activeEditPage;
+            if (page !== activeEditPage) {
+                switchActivePage(page);
+            }
+
+            if (found.data) {
+                ['html', 'css', 'js', 'py', 'cpp'].forEach(t => {
+                    if (typeof found.data[t] === 'string') {
+                        setCode(page, t, found.data[t]);
+                    }
+                });
+            }
+
+            showEditor('html');
+            runCode();
+            toggleSaveSlotsModal(false);
+            showAutoPasteToast(`🔄 Đã khôi phục bản lưu "${found.name}" thành công!`);
+        }
+
+        function overwriteSaveSlot(slotId) {
+            const slots = loadSaveSlotsFromStorage();
+            const idx = slots.findIndex(s => s.id === slotId);
+            if (idx === -1) return;
+
+            if (!confirm(`Ghi đè code hiện tại lên bản lưu "${slots[idx].name}"?`)) return;
+
+            const page = activeEditPage;
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('vi-VN') + ' ' + now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+            slots[idx].date = dateStr + ' (đã cập nhật)';
+            slots[idx].page = page;
+            slots[idx].data = {
+                html: getCode(page, 'html'),
+                css: getCode(page, 'css'),
+                js: getCode(page, 'js'),
+                py: getCode(page, 'py'),
+                cpp: getCode(page, 'cpp')
+            };
+
+            saveSaveSlotsToStorage(slots);
+            renderSaveSlotsList();
+            showAutoPasteToast(`💾 Đã ghi đè cập nhật "${slots[idx].name}"!`);
+        }
+
+        function deleteSaveSlot(slotId) {
+            const slots = loadSaveSlotsFromStorage();
+            const found = slots.find(s => s.id === slotId);
+            if (!found) return;
+
+            if (!confirm(`Bạn có chắc chắn muốn xóa bản lưu "${found.name}"?`)) return;
+
+            const filtered = slots.filter(s => s.id !== slotId);
+            saveSaveSlotsToStorage(filtered);
+            renderSaveSlotsList();
+            showAutoPasteToast(`🗑️ Đã xóa bản lưu thành công! (${filtered.length}/${MAX_SAVE_SLOTS})`);
+        }
+
+        function clearAllSaveSlots() {
+            const slots = loadSaveSlotsFromStorage();
+            if (slots.length === 0) return;
+            if (!confirm(`Bạn có chắc muốn xóa TẤT CẢ ${slots.length} bản lưu không?`)) return;
+
+            saveSaveSlotsToStorage([]);
+            renderSaveSlotsList();
+            showAutoPasteToast(`🗑️ Đã xóa toàn bộ bản lưu!`);
         }
 
 
