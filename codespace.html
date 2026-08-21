@@ -127,6 +127,19 @@
         .combo-count-line b { color: #e040fb; }
         .combo-hint { margin-top: 11px; font-size: 0.7rem; color: #7f8a94; line-height: 1.55; }
 
+        /* ====== HỘP THOẠI XÁC NHẬN RIÊNG (không phụ thuộc confirm/prompt của trình duyệt) ====== */
+        .app-dialog-overlay { z-index: 400 !important; }
+        .app-dialog-content { width: 400px; max-width: 92%; border: 1px solid #ab47bc; box-shadow: 0 0 26px rgba(0,0,0,0.6); }
+        .app-dialog-title { font-size: 0.95rem; font-weight: 800; color: #e1e1e6; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .app-dialog-msg { font-size: 0.82rem; color: #c9c9d1; line-height: 1.6; white-space: pre-line; margin-bottom: 16px; }
+        .app-dialog-input { width: 100%; padding: 9px 12px; margin-bottom: 16px; background: #1c1c22; border: 1px solid #35353d; border-radius: 6px; color: #fff; font-size: 0.82rem; outline: none; }
+        .app-dialog-input:focus { border-color: #00b0ff; }
+        .app-dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
+        .app-dialog-actions button { padding: 9px 16px; font-size: 0.78rem; border-radius: 6px; }
+        .app-dialog-cancel { background: #3a3a40 !important; color: #fff !important; border-color: #4a4a52 !important; }
+        .app-dialog-ok { background: #00c853 !important; color: #052e16 !important; border-color: #00e676 !important; }
+        .app-dialog-ok.danger { background: #ef5350 !important; color: #fff !important; border-color: #ef5350 !important; }
+
         /* AI Button & Sidebar Styles */
         @keyframes aiPulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(45,226,138,0.55); } 50% { box-shadow: 0 0 0 4px rgba(45,226,138,0); } }
         @keyframes aiPop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -1082,6 +1095,31 @@
     </div>
 
 
+
+    <!-- ==================== HỘP THOẠI XÁC NHẬN / NHẬP LIỆU RIÊNG CỦA TRANG ==================== -->
+    <div id="app-confirm-modal" class="modal-overlay app-dialog-overlay" onclick="resolveAppConfirm(false)">
+        <div class="modal-content app-dialog-content" onclick="event.stopPropagation()">
+            <div id="app-confirm-title" class="app-dialog-title">❓ Xác nhận</div>
+            <div id="app-confirm-message" class="app-dialog-msg"></div>
+            <div class="app-dialog-actions">
+                <button type="button" class="app-dialog-cancel" onclick="resolveAppConfirm(false)">✖ Hủy</button>
+                <button type="button" id="app-confirm-ok" class="app-dialog-ok" onclick="resolveAppConfirm(true)">✔ Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-prompt-modal" class="modal-overlay app-dialog-overlay" onclick="resolveAppPrompt(false)">
+        <div class="modal-content app-dialog-content" onclick="event.stopPropagation()">
+            <div id="app-prompt-title" class="app-dialog-title">✏️ Nhập nội dung</div>
+            <div id="app-prompt-message" class="app-dialog-msg"></div>
+            <input type="text" id="app-prompt-input" class="app-dialog-input" onkeypress="if(event.key==='Enter') resolveAppPrompt(true)">
+            <div class="app-dialog-actions">
+                <button type="button" class="app-dialog-cancel" onclick="resolveAppPrompt(false)">✖ Hủy</button>
+                <button type="button" class="app-dialog-ok" onclick="resolveAppPrompt(true)">💾 Lưu lại</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== TÍNH NĂNG MỚI: TỔNG HỢP (MENU GỘP TÍNH NĂNG) ==================== -->
     <button id="combo-fab" onclick="openComboMenu()" title="Mở menu các tính năng tổng hợp">🧩<span id="combo-fab-badge" class="combo-fab-badge">0</span></button>
 
@@ -1100,7 +1138,7 @@
 
             <div id="combo-menu-list"></div>
 
-            <p class="combo-hint">💡 Bấm vào một tính năng để chạy ngay, hoặc bấm <b>⚡ Chạy tất cả</b> để thực hiện toàn bộ tính năng trong nhóm chỉ bằng 1 lần bấm.</p>
+            <p class="combo-hint">💡 Bấm vào một tính năng để chạy ngay • <b>⚡ Chạy tất cả</b> = chạy hết cả nhóm 1 lần • <b>✏️ Sửa</b> = thêm/bớt tính năng • <b>🙈 Ẩn</b> = tạm giấu nhóm • <b>🗑️ Xóa</b> = xóa hẳn nhóm bạn đã tạo.</p>
         </div>
     </div>
 
@@ -1119,6 +1157,7 @@
 
             <div class="combo-toolbar-row">
                 <button type="button" id="btn-hide-original-toggle" class="btn-combo-onoff on" onclick="toggleHideOriginalWhenCombined()" title="Khi BẬT: tính năng nào đã được gộp vào nhóm sẽ tự động biến mất khỏi thanh công cụ bên ngoài">🙈 Ẩn nút gốc khi đã gộp: BẬT</button>
+                <button type="button" class="btn-combo-del" style="flex:0 0 auto;" onclick="deleteAllCombos()" title="Xóa toàn bộ các nhóm tính năng đã tạo">🗑️ Xóa tất cả nhóm</button>
             </div>
             <div id="combo-hidden-info" class="combo-count-line">👀 Chưa có nút gốc nào bị ẩn</div>
 
@@ -1154,6 +1193,7 @@
             <div class="combo-count-line">Đã chọn: <b id="combo-selected-count">0</b> tính năng</div>
 
             <div style="display:flex; gap:8px;">
+                <button type="button" id="combo-edit-delete" class="btn-combo-del" style="flex:0 0 auto; padding:11px 14px; display:none;" onclick="deleteCurrentEditingCombo()">🗑️ Xóa nhóm</button>
                 <button type="button" class="btn-combo-manage" style="flex:0 0 auto; padding:11px 14px;" onclick="closeComboEditor()">✖ Hủy</button>
                 <button type="button" class="btn-run" style="flex:1; margin-left:0; padding:11px; font-size:0.88rem; background:linear-gradient(135deg,#7b1fa2,#e040fb) !important; color:#fff !important;" onclick="saveComboFromEditor()">💾 LƯU NHÓM TÍNH NĂNG</button>
             </div>
@@ -1616,6 +1656,89 @@
             }
         };
 
+        /* ============ HỘP THOẠI XÁC NHẬN / NHẬP LIỆU RIÊNG (thay confirm & prompt) ============ */
+        let appConfirmResolver = null;
+        let appPromptResolver = null;
+
+        function appConfirm(message, options) {
+            options = options || {};
+            const modal = document.getElementById('app-confirm-modal');
+            if (!modal) return Promise.resolve(window.confirm(message));
+
+            document.getElementById('app-confirm-title').textContent = options.title || '❓ Xác nhận';
+            document.getElementById('app-confirm-message').textContent = message;
+            const okBtn = document.getElementById('app-confirm-ok');
+            okBtn.textContent = options.okText || '✔ Đồng ý';
+            okBtn.className = 'app-dialog-ok' + (options.danger ? ' danger' : '');
+
+            return new Promise(resolve => {
+                if (appConfirmResolver) appConfirmResolver(false);
+                appConfirmResolver = resolve;
+                modal.classList.add('active');
+            });
+        }
+
+        function resolveAppConfirm(value) {
+            const modal = document.getElementById('app-confirm-modal');
+            if (modal) modal.classList.remove('active');
+            if (appConfirmResolver) {
+                const r = appConfirmResolver;
+                appConfirmResolver = null;
+                r(!!value);
+            }
+        }
+
+        function appAlert(message, title) {
+            const modal = document.getElementById('app-confirm-modal');
+            if (!modal) { alert(message); return Promise.resolve(true); }
+            document.getElementById('app-confirm-title').textContent = title || 'ℹ️ Thông báo';
+            document.getElementById('app-confirm-message').textContent = message;
+            const okBtn = document.getElementById('app-confirm-ok');
+            okBtn.textContent = '✔ Đã hiểu';
+            okBtn.className = 'app-dialog-ok';
+            return new Promise(resolve => {
+                if (appConfirmResolver) appConfirmResolver(false);
+                appConfirmResolver = resolve;
+                modal.classList.add('active');
+            });
+        }
+
+        function appPrompt(message, defaultValue, title) {
+            const modal = document.getElementById('app-prompt-modal');
+            if (!modal) return Promise.resolve(window.prompt(message, defaultValue || ''));
+
+            document.getElementById('app-prompt-title').textContent = title || '✏️ Nhập nội dung';
+            document.getElementById('app-prompt-message').textContent = message;
+            const input = document.getElementById('app-prompt-input');
+            input.value = defaultValue || '';
+
+            return new Promise(resolve => {
+                if (appPromptResolver) appPromptResolver(null);
+                appPromptResolver = resolve;
+                modal.classList.add('active');
+                setTimeout(() => { input.focus(); input.select(); }, 150);
+            });
+        }
+
+        function resolveAppPrompt(accepted) {
+            const modal = document.getElementById('app-prompt-modal');
+            const input = document.getElementById('app-prompt-input');
+            if (modal) modal.classList.remove('active');
+            if (appPromptResolver) {
+                const r = appPromptResolver;
+                appPromptResolver = null;
+                r(accepted ? (input ? input.value : '') : null);
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key !== 'Escape') return;
+            const cModal = document.getElementById('app-confirm-modal');
+            const pModal = document.getElementById('app-prompt-modal');
+            if (cModal && cModal.classList.contains('active')) { e.preventDefault(); resolveAppConfirm(false); }
+            else if (pModal && pModal.classList.contains('active')) { e.preventDefault(); resolveAppPrompt(false); }
+        });
+
         /* ==================================================================== */
         /* ============ TÍNH NĂNG MỚI: LƯU DỰ ÁN (TỐI ĐA 5 BẢN LƯU) =========== */
         /* ==================================================================== */
@@ -1639,7 +1762,7 @@
         function persistSavedProjects() {
             const ok = safeSetLocalStorage(SAVE_STORAGE_KEY, JSON.stringify(savedProjects));
             if (!ok) {
-                alert('⚠️ Bộ nhớ trình duyệt đã đầy nên không lưu được bản này!\nHãy xóa bớt một bản lưu cũ rồi thử lại.');
+                appAlert('Bộ nhớ trình duyệt đã đầy nên không lưu được bản này!\nHãy xóa bớt một bản lưu cũ rồi thử lại.', '⚠️ Không lưu được');
             }
             return ok;
         }
@@ -1742,7 +1865,7 @@
 
         function saveNewProject() {
             if (savedProjects.length >= SAVE_SLOT_MAX) {
-                alert(`⚠️ Bạn đã lưu đủ ${SAVE_SLOT_MAX} bản (tối đa ${SAVE_SLOT_MAX}).\n\nHãy bấm 🗑️ Xóa một bản lưu cũ, hoặc bấm ♻️ Ghi đè để cập nhật một bản lưu có sẵn.`);
+                appAlert(`Bạn đã lưu đủ ${SAVE_SLOT_MAX} bản (tối đa ${SAVE_SLOT_MAX}).\n\nHãy bấm 🗑️ Xóa một bản lưu cũ, hoặc bấm ♻️ Ghi đè để cập nhật một bản lưu có sẵn.`, '⚠️ Đã đầy ô lưu');
                 return;
             }
 
@@ -1770,10 +1893,11 @@
             showAutoPasteToast(`💾 Đã lưu "${name}" (${savedProjects.length}/${SAVE_SLOT_MAX} ô lưu)`);
         }
 
-        function overwriteSavedProject(id) {
+        async function overwriteSavedProject(id) {
             const item = savedProjects.find(s => s.id === id);
             if (!item) return;
-            if (!confirm(`♻️ Ghi đè bản lưu "${item.name}" bằng toàn bộ code hiện tại?\n(Nội dung cũ của bản lưu này sẽ mất)`)) return;
+            const ok = await appConfirm(`Ghi đè bản lưu "${item.name}" bằng toàn bộ code hiện tại?\n(Nội dung cũ của bản lưu này sẽ mất)`, { title: '♻️ Ghi đè bản lưu', okText: '♻️ Ghi đè', danger: true });
+            if (!ok) return;
 
             const backup = { data: item.data, time: item.time, web2: item.web2 };
             item.data = collectWorkspaceSnapshot();
@@ -1790,10 +1914,11 @@
             renderSavedProjectList();
         }
 
-        function loadSavedProject(id) {
+        async function loadSavedProject(id) {
             const item = savedProjects.find(s => s.id === id);
             if (!item || !item.data) return;
-            if (!confirm(`📂 Tải bản lưu "${item.name}" lên editor?\n\nToàn bộ code đang gõ hiện tại sẽ bị thay thế (hãy lưu lại trước nếu cần).`)) return;
+            const ok = await appConfirm(`Tải bản lưu "${item.name}" lên editor?\n\nToàn bộ code đang gõ hiện tại sẽ bị thay thế (hãy lưu lại trước nếu cần).`, { title: '📂 Tải bản lưu', okText: '📂 Tải lên' });
+            if (!ok) return;
 
             ['p1', 'p2'].forEach(p => {
                 SAVE_CODE_TYPES.forEach(t => {
@@ -1813,23 +1938,24 @@
             showAutoPasteToast(`📂 Đã tải bản lưu "${item.name}" lên editor!`);
         }
 
-        function renameSavedProject(id) {
+        async function renameSavedProject(id) {
             const item = savedProjects.find(s => s.id === id);
             if (!item) return;
-            const newName = prompt('✏️ Nhập tên mới cho bản lưu:', item.name || '');
+            const newName = await appPrompt('Nhập tên mới cho bản lưu:', item.name || '', '✏️ Đổi tên bản lưu');
             if (newName === null) return;
             const clean = newName.trim();
-            if (!clean) { alert('⚠️ Tên bản lưu không được để trống!'); return; }
+            if (!clean) { appAlert('Tên bản lưu không được để trống!'); return; }
             const oldName = item.name;
             item.name = clean;
             if (!persistSavedProjects()) item.name = oldName;
             renderSavedProjectList();
         }
 
-        function deleteSavedProject(id) {
+        async function deleteSavedProject(id) {
             const item = savedProjects.find(s => s.id === id);
             if (!item) return;
-            if (!confirm(`🗑️ Xóa vĩnh viễn bản lưu "${item.name}"?`)) return;
+            const ok = await appConfirm(`Xóa vĩnh viễn bản lưu "${item.name}"?`, { title: '🗑️ Xóa bản lưu', okText: '🗑️ Xóa hẳn', danger: true });
+            if (!ok) return;
             savedProjects = savedProjects.filter(s => s.id !== id);
             persistSavedProjects();
             renderSavedProjectList();
@@ -1847,7 +1973,7 @@
                 downloadBlob(html, safeFile + '.html', 'text/html');
                 showAutoPasteToast(`⬇️ Đã tải bản lưu "${item.name}" về máy!`);
             } catch (e) {
-                alert('❌ Lỗi khi tải bản lưu: ' + e.message);
+                appAlert('Lỗi khi tải bản lưu: ' + e.message, '❌ Lỗi');
             }
         }
 
@@ -2130,7 +2256,7 @@
 
         function persistFeatureCombos() {
             const ok = safeSetLocalStorage(COMBO_STORAGE_KEY, JSON.stringify(featureCombos));
-            if (!ok) alert('⚠️ Không lưu được nhóm tính năng (bộ nhớ trình duyệt đã đầy).');
+            if (!ok) appAlert('Không lưu được nhóm tính năng (bộ nhớ trình duyệt đã đầy).', '⚠️ Không lưu được');
             return ok;
         }
 
@@ -2222,7 +2348,9 @@
                         </div>
                         <div class="combo-card-actions">
                             <button type="button" class="btn-combo-runall" onclick="runAllComboFeatures('${combo.id}')" title="Chạy lần lượt tất cả tính năng trong nhóm">⚡ Chạy tất cả</button>
-                            <button type="button" class="btn-combo-edit" onclick="openComboEditor('${combo.id}')" title="Sửa nhóm này">✏️</button>
+                            <button type="button" class="btn-combo-edit" onclick="openComboEditor('${combo.id}')" title="Sửa nhóm này">✏️ Sửa</button>
+                            <button type="button" class="btn-combo-onoff" onclick="toggleComboEnabled('${combo.id}')" title="Tạm ẩn nhóm này khỏi menu">🙈 Ẩn</button>
+                            <button type="button" class="btn-combo-del" onclick="deleteCombo('${combo.id}')" title="Xóa hẳn nhóm này">🗑️ Xóa</button>
                         </div>
                     </div>
                     <div class="combo-feature-list">${featHtml}</div>
@@ -2240,7 +2368,7 @@
                     feature.run();
                     showAutoPasteToast(`${feature.icon} Đã chạy: ${feature.label}`);
                 } catch (e) {
-                    alert('❌ Lỗi khi chạy tính năng "' + feature.label + '": ' + e.message);
+                    appAlert('Lỗi khi chạy tính năng "' + feature.label + '": ' + e.message, '❌ Lỗi');
                 }
             }, 130);
         }
@@ -2249,8 +2377,9 @@
             const combo = featureCombos.find(c => c.id === comboId);
             if (!combo) return;
             const feats = (combo.features || []).map(fid => getFeatureById(fid)).filter(Boolean);
-            if (feats.length === 0) { alert('⚠️ Nhóm này chưa có tính năng nào!'); return; }
-            if (!confirm(`⚡ Chạy lần lượt ${feats.length} tính năng trong nhóm "${combo.name}"?`)) return;
+            if (feats.length === 0) { appAlert('Nhóm này chưa có tính năng nào!'); return; }
+            const okRun = await appConfirm(`Chạy lần lượt ${feats.length} tính năng trong nhóm "${combo.name}"?`, { title: '⚡ Chạy tất cả', okText: '⚡ Chạy ngay' });
+            if (!okRun) return;
 
             closeComboMenu();
             for (let i = 0; i < feats.length; i++) {
@@ -2315,16 +2444,42 @@
             applyComboVisibility();
         }
 
-        function deleteCombo(id) {
+        async function deleteCombo(id) {
             const combo = featureCombos.find(c => c.id === id);
             if (!combo) return;
-            if (!confirm(`🗑️ Xóa nhóm tính năng "${combo.name}"?\n(Các tính năng gốc của trang vẫn giữ nguyên, không mất gì cả)`)) return;
+            const ok = await appConfirm(
+                `Xóa nhóm tính năng "${combo.name}" (${(combo.features || []).length} tính năng)?\n\nCác tính năng gốc của trang vẫn giữ nguyên, không mất gì cả.`,
+                { title: '🗑️ Xóa nhóm tính năng', okText: '🗑️ Xóa hẳn', danger: true }
+            );
+            if (!ok) return;
             featureCombos = featureCombos.filter(c => c.id !== id);
             persistFeatureCombos();
             renderComboManageList();
             renderComboMenu();
             applyComboVisibility();
             showAutoPasteToast(`🗑️ Đã xóa nhóm "${combo.name}"`);
+        }
+
+        function deleteCurrentEditingCombo() {
+            const id = editingComboId;
+            if (!id) return;
+            closeComboEditor();
+            deleteCombo(id);
+        }
+
+        async function deleteAllCombos() {
+            if (featureCombos.length === 0) { appAlert('Chưa có nhóm tính năng nào để xóa.'); return; }
+            const ok = await appConfirm(
+                `Xóa toàn bộ ${featureCombos.length} nhóm tính năng đã tạo?\n\nCác tính năng gốc của trang vẫn giữ nguyên 100%.`,
+                { title: '🗑️ Xóa tất cả nhóm', okText: '🗑️ Xóa tất cả', danger: true }
+            );
+            if (!ok) return;
+            featureCombos = [];
+            persistFeatureCombos();
+            renderComboManageList();
+            renderComboMenu();
+            applyComboVisibility();
+            showAutoPasteToast('🗑️ Đã xóa toàn bộ nhóm tính năng');
         }
 
         function openComboEditor(id) {
@@ -2336,6 +2491,9 @@
             document.getElementById('combo-icon-input').value = combo ? (combo.icon || '🧩') : '🧩';
             document.getElementById('combo-search-input').value = '';
             comboDraftFeatures = combo ? (combo.features || []).slice() : [];
+
+            const delBtn = document.getElementById('combo-edit-delete');
+            if (delBtn) delBtn.style.display = combo ? 'inline-flex' : 'none';
 
             renderComboFeaturePicker();
             closeComboMenu();
@@ -2397,8 +2555,8 @@
             const name = document.getElementById('combo-name-input').value.trim();
             const icon = document.getElementById('combo-icon-input').value.trim() || '🧩';
 
-            if (!name) { alert('⚠️ Vui lòng đặt tên cho nhóm tính năng!'); return; }
-            if (comboDraftFeatures.length === 0) { alert('⚠️ Hãy chọn ít nhất 1 tính năng để gộp vào nhóm!'); return; }
+            if (!name) { appAlert('Vui lòng đặt tên cho nhóm tính năng!'); return; }
+            if (comboDraftFeatures.length === 0) { appAlert('Hãy chọn ít nhất 1 tính năng để gộp vào nhóm!'); return; }
 
             if (editingComboId) {
                 const combo = featureCombos.find(c => c.id === editingComboId);
