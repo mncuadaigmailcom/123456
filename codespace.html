@@ -6051,8 +6051,9 @@ self.addEventListener('fetch', e => { e.respondWith(caches.match(e.request).then
                     fullHtml = fullHtml + bodyEndInjection;
                 }
 
+                const isVideoAd = (adsLocation === 'video-skippable' || adsLocation === 'video-non-skippable');
                 if (adsHTML) {
-                    if (adsLocation === 'top' || adsLocation === 'popup') {
+                    if (adsLocation === 'top' || adsLocation === 'popup' || isVideoAd) {
                         if (/<body[^>]*>/i.test(fullHtml)) {
                             fullHtml = fullHtml.replace(/(<body[^>]*>)/i, `$1\n${adsHTML}\n`);
                         } else {
@@ -6070,7 +6071,8 @@ self.addEventListener('fetch', e => { e.respondWith(caches.match(e.request).then
                 return fullHtml;
             }
 
-            let finalBody = (adsLocation === 'top' || adsLocation === 'popup') ? adsHTML + h : (adsLocation === 'bottom' ? h + adsHTML : h);
+            const isVideoAdMode = (adsLocation === 'video-skippable' || adsLocation === 'video-non-skippable');
+            let finalBody = (adsLocation === 'top' || adsLocation === 'popup' || isVideoAdMode) ? adsHTML + h : (adsLocation === 'bottom' ? h + adsHTML : h);
             return `<!DOCTYPE html>\n<html>\n<head>\n<meta charset="UTF-8">\n<style>\n${adsStyle}\n${c}\n</style>\n${consoleInterceptorScript}\n</head>\n<body>\n${finalBody}\n<script>\n${j}\n${adsJS}\n<\/script>\n${pythonRunnerScript}\n${cppRunnerScript}\n</body>\n</html>`;
         }
 
@@ -6152,7 +6154,40 @@ self.addEventListener('fetch', e => { e.respondWith(caches.match(e.request).then
                 });
             }
 
-            require.config({ paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs' } });
+            const MONACO_CDN_LIST = [
+                'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs',
+                'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs',
+                'https://unpkg.com/monaco-editor@0.45.0/min/vs'
+            ];
+            let monacoCdnIndex = 0;
+
+            function showMonacoLoadError(reason) {
+                const box = document.getElementById('container-html');
+                if (box) {
+                    box.innerHTML = `<div style="padding:22px; color:#e1e1e6; font-family:sans-serif; font-size:0.85rem; line-height:1.7;">
+                        <div style="font-size:1rem; font-weight:800; color:#ff6b6b; margin-bottom:8px;">⚠️ Không tải được trình soạn thảo Monaco</div>
+                        <div style="color:#9aa4ad; margin-bottom:14px;">Lý do: ${escapeHtml(String(reason || 'mạng chậm hoặc CDN bị chặn'))}.<br>Phần <b>Kết quả, Chạy code và các menu khác vẫn hoạt động bình thường</b> với code đã lưu.</div>
+                        <button onclick="retryLoadMonaco()" style="background:#00b0ff; color:#fff; border:none; padding:9px 16px; border-radius:6px; font-weight:bold; cursor:pointer;">🔄 Thử tải lại trình soạn thảo</button>
+                    </div>`;
+                }
+                try { toggleWeb2Feature(isWeb2Enabled); } catch (e) {}
+                try { runCode(); } catch (e) {}
+            }
+
+            window.retryLoadMonaco = function () {
+                monacoCdnIndex = (monacoCdnIndex + 1) % MONACO_CDN_LIST.length;
+                const box = document.getElementById('container-html');
+                if (box) box.innerHTML = '<div style="padding:22px; color:#8ecff5; font-family:sans-serif; font-size:0.85rem;">⏳ Đang tải lại trình soạn thảo...</div>';
+                bootMonacoEditors();
+            };
+
+            function bootMonacoEditors() {
+            if (typeof require === 'undefined' || typeof require.config !== 'function') {
+                showMonacoLoadError('không nạp được thư viện loader từ CDN');
+                return;
+            }
+            try {
+            require.config({ paths: { vs: MONACO_CDN_LIST[monacoCdnIndex] } });
             require(['vs/editor/editor.main'], function () {
                 const config = {
                     theme: 'vs-dark',
@@ -6201,7 +6236,21 @@ self.addEventListener('fetch', e => { e.respondWith(caches.match(e.request).then
                     const btnAP = document.getElementById('btn-toggle-autopaste');
                     if (btnAP) { btnAP.textContent = '📋 Tự Động Dán: TẮT'; btnAP.classList.remove('active'); }
                 }
+            }, function (err) {
+                if (monacoCdnIndex < MONACO_CDN_LIST.length - 1) {
+                    monacoCdnIndex++;
+                    console.warn('Đổi sang CDN dự phòng cho Monaco: ' + MONACO_CDN_LIST[monacoCdnIndex]);
+                    bootMonacoEditors();
+                } else {
+                    showMonacoLoadError((err && err.message) ? err.message : 'tất cả CDN đều không phản hồi');
+                }
             });
+            } catch (e) {
+                showMonacoLoadError(e.message);
+            }
+            }
+
+            bootMonacoEditors();
         };
     </script>
 </body>
