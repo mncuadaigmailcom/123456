@@ -959,29 +959,29 @@
 
     <!-- ==================== MODAL: NHẬP LINK WEB (CODE WEB PRO MAX 2026) ==================== -->
     <div id="web-url-modal" class="modal-overlay" onclick="toggleWebUrlModal(false)">
-        <div class="modal-content" style="width: 580px; max-width: 95%; max-height: 90vh; overflow-y: auto; border: 1px solid #00d2ff; box-shadow: 0 0 25px rgba(0,210,255,0.3);" onclick="event.stopPropagation()">
+        <div class="modal-content" style="width: 600px; max-width: 95%; max-height: 90vh; overflow-y: auto; border: 1px solid #00d2ff; box-shadow: 0 0 25px rgba(0,210,255,0.3);" onclick="event.stopPropagation()">
             <div class="modal-header" style="border-bottom: 1px solid #334155; padding-bottom: 10px;">
-                <h3 style="color:#00d2ff; display:flex; align-items:center; gap:8px; font-size:1.05rem;">👑 CODE WEB PRO MAX (Lấy 100% Mã Nguồn Mọi Web)</h3>
+                <h3 style="color:#00d2ff; display:flex; align-items:center; gap:8px; font-size:1.05rem;">👑 CODE WEB PRO MAX (Lấy Mã Nguồn & Nhúng Mọi Web)</h3>
                 <button class="modal-close" onclick="toggleWebUrlModal(false)">✖</button>
             </div>
 
             <!-- Mẫu trang web nhanh -->
             <div style="display:flex; gap:6px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
                 <span style="font-size:0.72rem; color:#94a3b8; font-weight:bold;">Thử nhanh:</span>
+                <button type="button" style="padding:3px 8px; font-size:0.68rem; background:#1e293b; color:#38bdf8; border:1px solid #334155; border-radius:4px;" onclick="setPresetUrl('https://onecompiler.com/cpp')">⚙️ OneCompiler</button>
                 <button type="button" style="padding:3px 8px; font-size:0.68rem; background:#1e293b; color:#38bdf8; border:1px solid #334155; border-radius:4px;" onclick="setPresetUrl('https://example.com')">🌐 Example.com</button>
                 <button type="button" style="padding:3px 8px; font-size:0.68rem; background:#1e293b; color:#38bdf8; border:1px solid #334155; border-radius:4px;" onclick="setPresetUrl('https://vi.wikipedia.org/wiki/Trang_Ch%C3%ADnh')">📚 Wikipedia</button>
                 <button type="button" style="padding:3px 8px; font-size:0.68rem; background:#1e293b; color:#38bdf8; border:1px solid #334155; border-radius:4px;" onclick="setPresetUrl('https://getbootstrap.com')">🚀 Bootstrap</button>
                 <button type="button" style="padding:3px 8px; font-size:0.68rem; background:#1e293b; color:#38bdf8; border:1px solid #334155; border-radius:4px;" onclick="setPresetUrl('https://www.w3schools.com/html/')">🎓 W3Schools</button>
-                <button type="button" style="padding:3px 8px; font-size:0.68rem; background:#1e293b; color:#38bdf8; border:1px solid #334155; border-radius:4px;" onclick="setPresetUrl('https://news.ycombinator.com')">📰 HackerNews</button>
             </div>
 
-            <!-- 4 Tab Chế Độ Lấy Code PRO MAX -->
+            <!-- 5 Tab Chế Độ Lấy Code PRO MAX -->
             <div style="display:flex; gap:4px; margin-bottom:12px; border-bottom:1px solid #29292e; padding-bottom:8px; flex-wrap:wrap;">
-                <button type="button" id="tab-cweb-auto" class="btn-active" style="flex:1; padding:7px 4px; font-size:0.72rem;" onclick="switchCodeWebTab('auto')">⚡ 1. Siêu Tải Tự Động</button>
-                <button type="button" id="tab-cweb-viewsource" style="flex:1; padding:7px 4px; font-size:0.72rem; background:#29292e; color:#e1e1e6;" onclick="switchCodeWebTab('viewsource')">🔍 2. Xem Nguồn (100% OK)</button>
-                <button type="button" id="tab-cweb-ai" style="flex:1; padding:7px 4px; font-size:0.72rem; background:#29292e; color:#e1e1e6;" onclick="switchCodeWebTab('ai')">🤖 3. AI Dựng Lại</button>
-                <button type="button" id="tab-cweb-paste" style="flex:1; padding:7px 4px; font-size:0.72rem; background:#29292e; color:#e1e1e6;" onclick="switchCodeWebTab('paste')">📝 4. Dán Trực Tiếp</button>
-                <button type="button" id="tab-cweb-boss" style="flex:1; padding:7px 4px; font-size:0.72rem; background:#29292e; color:#e1e1e6;" onclick="switchCodeWebTab('boss')">📸 5. Boss Bot Chụp</button>
+                <button type="button" id="tab-cweb-auto" class="btn-active" style="flex:1; padding:7px 3px; font-size:0.7rem;" onclick="switchCodeWebTab('auto')">⚡ 1. Siêu Tải Tự Động</button>
+                <button type="button" id="tab-cweb-embed" style="flex:1; padding:7px 3px; font-size:0.7rem; background:#29292e; color:#e1e1e6;" onclick="switchCodeWebTab('embed')">🖼️ 2. Nhúng Live Web</button>
+                <button type="button" id="tab-cweb-ai" style="flex:1; padding:7px 3px; font-size:0.7rem; background:#29292e; color:#e1e1e6;" onclick="switchCodeWebTab('ai')">🤖 3. AI Dựng Lại</button>
+                <button type="button" id="tab-cweb-viewsource" style="flex:1; padding:7px 3px; font-size:0.7rem; background:#29292e; color:#e1e1e6;" onclick="switchCodeWebTab('viewsource')">🔍 4. Xem Nguồn (F12)</button>
+                <button type="button" id="tab-cweb-paste" style="flex:1; padding:7px 3px; font-size:0.7rem; background:#29292e; color:#e1e1e6;" onclick="switchCodeWebTab('paste')">📝 5. Dán Trực Tiếp</button>
             </div>
 
             <!-- CHẾ ĐỘ 1: SIÊU TẢI TỰ ĐỘNG QUA 15 CỔNG PROXY -->
@@ -989,7 +989,7 @@
                 <div class="setting-item" style="margin-bottom:8px;">
                     <label for="web-url-input" style="font-weight:bold;">Nhập link trang web (URL):</label>
                     <div style="display:flex; gap:6px;">
-                        <input type="text" id="web-url-input" placeholder="https://example.com hoặc https://..." style="background:#29292e; color:#fff; border:1px solid #424242; border-radius:4px; padding:9px 12px; font-size:0.85rem; flex:1;" onkeypress="if(event.key==='Enter') fetchAndPasteWebCode()" />
+                        <input type="text" id="web-url-input" placeholder="https://onecompiler.com/cpp hoặc https://..." style="background:#29292e; color:#fff; border:1px solid #424242; border-radius:4px; padding:9px 12px; font-size:0.85rem; flex:1;" onkeypress="if(event.key==='Enter') fetchAndPasteWebCode()" />
                         <button type="button" style="background:#0288d1; color:white; border:none; padding:8px 12px; font-size:0.75rem;" onclick="pasteFromClipboardToUrlInput()" title="Dán link từ clipboard">📋 Dán Link</button>
                     </div>
                 </div>
@@ -1014,10 +1014,9 @@
 
                 <div class="setting-item" style="flex-direction:row; align-items:center; gap:8px; margin-bottom:8px;">
                     <input type="checkbox" id="web-url-fix-relative" checked style="width:18px; height:18px; cursor:pointer; accent-color:#00b0ff;">
-                    <label for="web-url-fix-relative" style="cursor:pointer; font-size:0.8rem; user-select:none;">Tự động sửa link ảnh, icon, CSS tương đối thành link tuyệt đối (để hình ảnh hiển thị đẹp 100%)</label>
+                    <label for="web-url-fix-relative" style="cursor:pointer; font-size:0.8rem; user-select:none;">Tự động sửa link ảnh, icon, CSS tương đối thành link tuyệt đối</label>
                 </div>
 
-                <!-- Thanh tiến trình tải -->
                 <div id="cweb-progress-wrap" style="display:none; width:100%; height:6px; background:#29292e; border-radius:3px; overflow:hidden; margin:8px 0;">
                     <div id="cweb-progress-bar" style="width:0%; height:100%; background:linear-gradient(90deg,#00c6ff,#00e676); transition:width 0.25s;"></div>
                 </div>
@@ -1025,38 +1024,54 @@
                 <button type="button" id="btn-promax-fetch" class="btn-run" style="width:100%; padding:12px; font-size:0.92rem; font-weight:bold; margin: 6px 0 10px; background:linear-gradient(135deg,#00c853,#00b0ff) !important;" onclick="fetchAndPasteWebCode()">🚀 CHẠY & LẤY ĐỦ 100% MÃ NGUỒN VÀO EDITOR</button>
             </div>
 
-            <!-- CHẾ ĐỘ 2: XEM NGUỒN (VIEW-SOURCE / CHUỘT PHẢI - 100% THÀNH CÔNG VƯỢT MỌI TƯỜNG LỬA) -->
+            <!-- CHẾ ĐỘ 2: NHÚNG LIVE WEB (DÀNH CHO WEB APP TƯƠNG TÁC NHƯ ONECOMPILER, REPLIT, FIGMA) -->
+            <div id="cweb-sec-embed" style="display:none;">
+                <div style="background:#1e1e24; border:1px solid #10b981; border-radius:8px; padding:12px; margin-bottom:12px;">
+                    <h4 style="color:#34d399; margin-bottom:6px; font-size:0.85rem;">🖼️ Nhúng Xem & Sử Dụng Trực Tiếp Web App:</h4>
+                    <p style="font-size:0.75rem; color:#d1d5db; line-height:1.5;">Đối với các trang web ứng dụng phức tạp (như <b>OneCompiler, CodePen, Replit, Google Maps</b>) sử dụng React/Next.js tạo giao diện động, tính năng này sẽ <b>tạo mã nhúng Sandbox Live mượt mà</b> để bạn sử dụng, gõ code và chạy trực tiếp ngay trong Code Space!</p>
+                </div>
+
+                <div class="setting-item" style="margin-bottom:8px;">
+                    <label for="web-url-input-embed" style="font-weight:bold;">Link web cần nhúng:</label>
+                    <input type="text" id="web-url-input-embed" placeholder="https://onecompiler.com/cpp" style="background:#29292e; color:#fff; border:1px solid #424242; border-radius:4px; padding:9px 12px; font-size:0.85rem;" />
+                </div>
+
+                <button type="button" style="width:100%; background:linear-gradient(135deg, #059669, #10b981); color:white; border:none; padding:11px; font-size:0.88rem; font-weight:bold; border-radius:4px; cursor:pointer;" onclick="embedLiveWebToEditor()">🖼️ TẠO MÃ NHÚNG LIVE & CHẠY NGAY</button>
+            </div>
+
+            <!-- CHẾ ĐỘ 3: AI DỰNG LẠI WEB HOÀN CHỈNH -->
+            <div id="cweb-sec-ai" style="display:none;">
+                <div style="background:#1e1e24; border:1px dashed #7b2ff7; border-radius:8px; padding:10px; margin-bottom:10px; font-size:0.75rem; color:#e0e7ff; line-height:1.5;">
+                    🤖 <b>AI Tự Động Phân Tích & Dựng Lại:</b> Phù hợp với trang web như OneCompiler, Shopee, Netflix. AI sẽ phân tích và lập trình lại một bản sao trình soạn thảo / giao diện C++ độc lập hoàn chỉnh gồm HTML5, CSS3 và JavaScript chạy ngay trên máy bạn!
+                </div>
+                <div class="setting-item" style="margin-bottom:8px;">
+                    <label for="web-url-input-ai" style="font-weight:bold;">Nhập link trang web:</label>
+                    <input type="text" id="web-url-input-ai" placeholder="https://onecompiler.com/cpp" style="background:#29292e; color:#fff; border:1px solid #424242; border-radius:4px; padding:9px 12px; font-size:0.85rem;" />
+                </div>
+                <button type="button" class="btn-ai" style="width:100%; padding:11px; font-size:0.88rem; font-weight:bold;" onclick="fetchAndPasteViaAI()">🤖 KÍCH HOẠT AI DỰNG LẠI TOÀN BỘ WEB NÀY</button>
+            </div>
+
+            <!-- CHẾ ĐỘ 4: XEM NGUỒN (F12 / VIEW-SOURCE - 100% ĐẦY ĐỦ DOM REACT) -->
             <div id="cweb-sec-viewsource" style="display:none;">
                 <div style="background:#1e1e24; border:1px solid #00b0ff; border-radius:8px; padding:12px; margin-bottom:12px;">
-                    <h4 style="color:#00d2ff; margin-bottom:6px; font-size:0.85rem;">💡 Cách lấy mã nguồn 100% không sợ bất kỳ trang nào chặn:</h4>
+                    <h4 style="color:#00d2ff; margin-bottom:6px; font-size:0.85rem;">💡 Cách lấy 100% DOM đã render (kể cả React / Next.js):</h4>
                     <ol style="font-size:0.75rem; color:#d1d5db; line-height:1.6; padding-left:18px;">
-                        <li>Nhập link web và bấm <b>"🌐 Mở Trang Xem Mã Nguồn (View-Source)"</b>.</li>
-                        <li>Ở tab mới mở, nhấn <b>Ctrl + A</b> (chọn tất cả) rồi <b>Ctrl + C</b> (sao chép).</li>
-                        <li><b>Quay lại tab Code Space:</b> Hệ thống đã bật sẵn chế độ <b>"Đón Mã Tự Động"</b> và sẽ <b>tự động dán và chạy ngay lập tức</b>!</li>
+                        <li>Mở trang web trong tab mới (ví dụ <code>https://onecompiler.com/cpp</code>).</li>
+                        <li>Nhấn phím <b>F12</b> (hoặc Chuột phải -> <b>Kiểm tra / Inspect</b>).</li>
+                        <li>Ở tab <b>Elements</b>, nhấp chuột phải vào thẻ <b><code>&lt;html&gt;</code></b> trên cùng -> chọn <b>Copy -> Copy outerHTML</b>.</li>
+                        <li>Quay lại Code Space: dán vào tab <b>"5. Dán Trực Tiếp"</b> -> Bấm <b>Nạp Vào Editor</b> là xong 100%!</li>
                     </ol>
                 </div>
 
                 <div class="setting-item" style="margin-bottom:8px;">
                     <label for="web-url-input-vs" style="font-weight:bold;">Link trang web cần mở:</label>
-                    <input type="text" id="web-url-input-vs" placeholder="https://example.com" style="background:#29292e; color:#fff; border:1px solid #424242; border-radius:4px; padding:9px 12px; font-size:0.85rem;" />
+                    <input type="text" id="web-url-input-vs" placeholder="https://onecompiler.com/cpp" style="background:#29292e; color:#fff; border:1px solid #424242; border-radius:4px; padding:9px 12px; font-size:0.85rem;" />
                 </div>
 
-                <button type="button" style="width:100%; background:linear-gradient(135deg, #0288d1, #00b0ff); color:white; border:none; padding:11px; font-size:0.88rem; font-weight:bold; border-radius:4px; cursor:pointer;" onclick="openViewSourceInNewTab()">🌐 MỞ TRANG XEM MÃ NGUỒN & ĐÓN MÃ TỰ ĐỘNG</button>
+                <button type="button" style="width:100%; background:linear-gradient(135deg, #0288d1, #00b0ff); color:white; border:none; padding:11px; font-size:0.88rem; font-weight:bold; border-radius:4px; cursor:pointer;" onclick="openViewSourceInNewTab()">🌐 MỞ TRANG WEB & ĐÓN MÃ TỰ ĐỘNG</button>
             </div>
 
-            <!-- CHẾ ĐỘ 3: AI DỰNG LẠI WEB -->
-            <div id="cweb-sec-ai" style="display:none;">
-                <div style="background:#1e1e24; border:1px dashed #7b2ff7; border-radius:8px; padding:10px; margin-bottom:10px; font-size:0.75rem; color:#e0e7ff; line-height:1.5;">
-                    🤖 <b>AI Tự Động Phân Tích & Dựng Lại:</b> Phù hợp với trang web bắt đăng nhập hoặc chặn proxy. AI sẽ phân tích URL và tự lập trình lại 100% giao diện, màu sắc, thanh điều hướng, nút bấm và hiệu ứng!
-                </div>
-                <div class="setting-item" style="margin-bottom:8px;">
-                    <label for="web-url-input-ai" style="font-weight:bold;">Nhập link trang web:</label>
-                    <input type="text" id="web-url-input-ai" placeholder="https://example.com" style="background:#29292e; color:#fff; border:1px solid #424242; border-radius:4px; padding:9px 12px; font-size:0.85rem;" />
-                </div>
-                <button type="button" class="btn-ai" style="width:100%; padding:11px; font-size:0.88rem; font-weight:bold;" onclick="fetchAndPasteViaAI()">🤖 KÍCH HOẠT AI DỰNG LẠI TOÀN BỘ WEB NÀY</button>
-            </div>
-
-            <!-- CHẾ ĐỘ 4: DÁN TRỰC TIẾP MÃ NGUỒN -->
+            <!-- CHẾ ĐỘ 5: DÁN TRỰC TIẾP MÃ NGUỒN -->
             <div id="cweb-sec-paste" style="display:none;">
                 <div class="setting-item" style="margin-bottom:8px;">
                     <label for="web-url-direct-textarea" style="font-weight:bold;">Dán mã nguồn HTML (copy từ View-Source hoặc Inspect Element):</label>
@@ -1064,125 +1079,12 @@
                 </div>
                 <div class="setting-item" style="margin-bottom:8px;">
                     <label for="web-url-origin-url" style="font-weight:bold;">Link gốc của trang (để tự động tải ảnh/font gốc):</label>
-                    <input type="text" id="web-url-origin-url" placeholder="https://example.com (không bắt buộc)" style="background:#29292e; color:#fff; border:1px solid #424242; border-radius:4px; padding:7px 10px; font-size:0.8rem;" />
+                    <input type="text" id="web-url-origin-url" placeholder="https://onecompiler.com/cpp" style="background:#29292e; color:#fff; border:1px solid #424242; border-radius:4px; padding:7px 10px; font-size:0.8rem;" />
                 </div>
                 <button type="button" class="btn-run" style="width:100%; padding:11px; font-size:0.9rem; font-weight:bold;" onclick="applyDirectPastedSource()">📥 NẠP VÀO EDITOR & CHẠY NGAY</button>
             </div>
 
-            <!-- CHẾ ĐỘ 5: BOSS BOT CHỤP ẢNH & LẤY CODE (KHÔNG DÙNG AI) -->
-            <div id="cweb-sec-boss" style="display:none;">
-                <div style="background:#1e1e24; border:1px solid #00b0ff; border-radius:8px; padding:12px; margin-bottom:12px;">
-                    <h4 style="color:#00d2ff; margin-bottom:6px; font-size:0.85rem;">📸 Boss Bot Chụp Ảnh Web & Trích Xuất Code (Không Dùng AI):</h4>
-                    <p style="font-size:0.75rem; color:#d1d5db; line-height:1.5;">Boss Bot sẽ tự động chụp lại ảnh màn hình toàn trang và dùng bộ nhận diện WebAssembly OCR để trích xuất chữ và tái tạo lại giao diện mà <b>hoàn toàn không dùng AI</b>!</p>
-                </div>
-
-                <div class="setting-item" style="margin-bottom:8px;">
-                    <label for="web-url-input-boss" style="font-weight:bold;">Nhập link trang web cần chụp:</label>
-                    <input type="text" id="web-url-input-boss" placeholder="https://example.com" style="background:#29292e; color:#fff; border:1px solid #424242; border-radius:4px; padding:9px 12px; font-size:0.85rem;" />
-                </div>
-
-                <button type="button" id="btn-run-boss-snap" style="width:100%; background:linear-gradient(135deg, #00c853, #00b0ff); color:white; border:none; padding:11px; font-size:0.88rem; font-weight:bold; border-radius:4px; cursor:pointer;" onclick="runBossBotScreenshotAndOCR()">📸 KÍCH HOẠT BOSS BOT CHỤP ẢNH & LẤY CODE</button>
-
-                <div id="boss-bot-preview-container" style="display:none; margin-top:10px; text-align:center;">
-                    <div style="font-size:0.75rem; color:#888; margin-bottom:4px;">🖼️ Ảnh chụp màn hình trang web thực tế do Boss Bot ghi lại:</div>
-                    <img id="boss-bot-snap-preview" src="" style="width:100%; max-height:180px; object-fit:cover; border-radius:6px; border:1px solid #00b0ff; background:#000;" />
-                </div>
-            </div>
-
             <div id="web-url-logs" class="bot-status-box" style="height: 80px; color:#4ade80; margin-top:10px;">🌐 Sẵn sàng lấy mã nguồn từ link web...</div>
-        </div>
-    </div>
-
-        <!-- ==================== MODAL: KHO THƯ VIỆN CDN 1-CLICK ==================== -->
-    <div id="cdn-modal" class="modal-overlay" onclick="toggleCDNModal(false)">
-        <div class="modal-content" style="width: 600px; max-width: 95%; max-height: 90vh; overflow-y: auto;" onclick="event.stopPropagation()">
-            <div class="modal-header" style="border-bottom: 1px solid #334155; padding-bottom: 10px;">
-                <h3 style="color:#a78bfa; display:flex; align-items:center; gap:8px;">📦 Kho Thư Viện & CDN (1-Click Nhúng Vào Web)</h3>
-                <button class="modal-close" onclick="toggleCDNModal(false)">✖</button>
-            </div>
-            <p style="font-size:0.75rem; color:#94a3b8; margin-bottom:12px;">Nhấn nút <b>"+ Nhúng"</b> để tự động chèn thư viện vào tab HTML của trang hiện tại và dùng được ngay lập tức!</p>
-            
-            <div id="cdn-library-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:10px;">
-                <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
-                    <div>
-                        <div style="font-size:0.85rem; font-weight:bold; color:#38bdf8;">🎨 Tailwind CSS v3</div>
-                        <div style="font-size:0.7rem; color:#94a3b8;">CSS Framework tiện ích hiện đại</div>
-                    </div>
-                    <button type="button" style="background:#0284c7; color:white; border:none; padding:6px 12px; font-size:0.75rem; font-weight:bold; border-radius:4px;" onclick="injectCDN('tailwind')">+ Nhúng</button>
-                </div>
-
-                <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
-                    <div>
-                        <div style="font-size:0.85rem; font-weight:bold; color:#a855f7;">🅱️ Bootstrap 5.3</div>
-                        <div style="font-size:0.7rem; color:#94a3b8;">CSS & JS Components đầy đủ</div>
-                    </div>
-                    <button type="button" style="background:#7c3aed; color:white; border:none; padding:6px 12px; font-size:0.75rem; font-weight:bold; border-radius:4px;" onclick="injectCDN('bootstrap')">+ Nhúng</button>
-                </div>
-
-                <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
-                    <div>
-                        <div style="font-size:0.85rem; font-weight:bold; color:#f59e0b;">✨ FontAwesome Icons 6</div>
-                        <div style="font-size:0.7rem; color:#94a3b8;">Bộ 2,000+ Icon đẹp mắt</div>
-                    </div>
-                    <button type="button" style="background:#d97706; color:white; border:none; padding:6px 12px; font-size:0.75rem; font-weight:bold; border-radius:4px;" onclick="injectCDN('fontawesome')">+ Nhúng</button>
-                </div>
-
-                <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
-                    <div>
-                        <div style="font-size:0.85rem; font-weight:bold; color:#22c55e;">⚡ jQuery 3.7</div>
-                        <div style="font-size:0.7rem; color:#94a3b8;">Thư viện thao tác DOM phổ biến</div>
-                    </div>
-                    <button type="button" style="background:#16a34a; color:white; border:none; padding:6px 12px; font-size:0.75rem; font-weight:bold; border-radius:4px;" onclick="injectCDN('jquery')">+ Nhúng</button>
-                </div>
-
-                <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
-                    <div>
-                        <div style="font-size:0.85rem; font-weight:bold; color:#06b6d4;">⚛️ React 18 & ReactDOM</div>
-                        <div style="font-size:0.7rem; color:#94a3b8;">Xây dựng UI Component</div>
-                    </div>
-                    <button type="button" style="background:#0891b2; color:white; border:none; padding:6px 12px; font-size:0.75rem; font-weight:bold; border-radius:4px;" onclick="injectCDN('react')">+ Nhúng</button>
-                </div>
-
-                <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
-                    <div>
-                        <div style="font-size:0.85rem; font-weight:bold; color:#10b981;">🟢 Vue 3</div>
-                        <div style="font-size:0.7rem; color:#94a3b8;">Framework Reactive linh hoạt</div>
-                    </div>
-                    <button type="button" style="background:#059669; color:white; border:none; padding:6px 12px; font-size:0.75rem; font-weight:bold; border-radius:4px;" onclick="injectCDN('vue')">+ Nhúng</button>
-                </div>
-
-                <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
-                    <div>
-                        <div style="font-size:0.85rem; font-weight:bold; color:#f43f5e;">📈 Chart.js</div>
-                        <div style="font-size:0.7rem; color:#94a3b8;">Vẽ biểu đồ tròn, cột, đường tương tác</div>
-                    </div>
-                    <button type="button" style="background:#e11d48; color:white; border:none; padding:6px 12px; font-size:0.75rem; font-weight:bold; border-radius:4px;" onclick="injectCDN('chartjs')">+ Nhúng</button>
-                </div>
-
-                <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
-                    <div>
-                        <div style="font-size:0.85rem; font-weight:bold; color:#ec4899;">🎇 Canvas Confetti</div>
-                        <div style="font-size:0.7rem; color:#94a3b8;">Hiệu ứng bắn pháo hoa ăn mừng</div>
-                    </div>
-                    <button type="button" style="background:#db2777; color:white; border:none; padding:6px 12px; font-size:0.75rem; font-weight:bold; border-radius:4px;" onclick="injectCDN('confetti')">+ Nhúng</button>
-                </div>
-
-                <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
-                    <div>
-                        <div style="font-size:0.85rem; font-weight:bold; color:#3b82f6;">💫 AOS (Animate on Scroll)</div>
-                        <div style="font-size:0.7rem; color:#94a3b8;">Hiệu ứng cuộn trang mượt mà</div>
-                    </div>
-                    <button type="button" style="background:#2563eb; color:white; border:none; padding:6px 12px; font-size:0.75rem; font-weight:bold; border-radius:4px;" onclick="injectCDN('aos')">+ Nhúng</button>
-                </div>
-
-                <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
-                    <div>
-                        <div style="font-size:0.85rem; font-weight:bold; color:#8b5cf6;">🧊 Three.js 3D</div>
-                        <div style="font-size:0.7rem; color:#94a3b8;">Đồ họa không gian 3D WebGL</div>
-                    </div>
-                    <button type="button" style="background:#7c3aed; color:white; border:none; padding:6px 12px; font-size:0.75rem; font-weight:bold; border-radius:4px;" onclick="injectCDN('threejs')">+ Nhúng</button>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -2117,6 +2019,37 @@ Yêu cầu bắt buộc:
                 webUrlLog(`❌ Lỗi kết nối AI: ${e.message}`, true);
                 alert(`❌ Lỗi AI: ${e.message}`);
             }
+        }
+
+                function embedLiveWebToEditor() {
+            const urlInput = document.getElementById('web-url-input-embed') || document.getElementById('web-url-input');
+            let rawUrl = urlInput ? urlInput.value.trim() : '';
+            if (!rawUrl) {
+                alert("⚠️ Vui lòng nhập link trang web cần nhúng!");
+                return;
+            }
+
+            rawUrl = rawUrl.replace(/^["']|["']$/g, '');
+            if (!/^https?:\/\//i.test(rawUrl)) {
+                rawUrl = 'https://' + rawUrl;
+            }
+
+            const targetPageChoice = document.getElementById('web-url-target-page').value;
+            const targetPage = (targetPageChoice === 'current') ? activeEditPage : targetPageChoice;
+
+            const embedHtml = `<!DOCTYPE html>\n<html lang="vi">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Nhúng Trực Tiếp: ${rawUrl}</title>\n    <style>\n        * { box-sizing: border-box; margin: 0; padding: 0; }\n        html, body { width: 100%; height: 100%; overflow: hidden; background: #121214; }\n        iframe { width: 100%; height: 100%; border: none; display: block; }\n    </style>\n</head>\n<body>\n    <iframe src="${rawUrl}" allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking" sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"></iframe>\n</body>\n</html>`;
+
+            setCode(targetPage, 'html', embedHtml);
+            setCode(targetPage, 'css', '/* Giao diện trang web đang được tải trực tiếp từ máy chủ gốc qua iframe sandbox */');
+            setCode(targetPage, 'js', `console.log("🌐 Đang nhúng trực tiếp trang web: ${rawUrl}");`);
+
+            if (targetPage !== activeEditPage) switchActivePage(targetPage);
+            showEditor('html');
+            runCode();
+
+            webUrlLog(`🎉 Đã tạo mã nhúng Live Web hoàn chỉnh cho: ${rawUrl}!`);
+            showAutoPasteToast(`🖼️ Đã nhúng và khởi chạy ${rawUrl} trực tiếp trên khung xem trước!`);
+            setTimeout(() => { toggleWebUrlModal(false); }, 900);
         }
 
         function openViewSourceInNewTab() {
